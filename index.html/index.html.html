@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Para Luz</title>
+
+  <!-- Fuentes vintage / edit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: #f7f4ef;
+      color: #262320;
+      font-family: 'EB Garamond', Georgia, serif;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: max(16px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
+      line-height: 1.65;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: 440px;
+      background-color: #fcfaf7;
+      border: 1px solid #e2dbd0;
+      padding: 32px 20px;
+      box-shadow: 0 8px 30px rgba(38, 35, 32, 0.06);
+    }
+
+    /* --- PORTADA --- */
+    #portada {
+      text-align: center;
+      padding: 32px 8px;
+    }
+
+    .etiqueta {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #7c7368;
+      margin-bottom: 18px;
+    }
+
+    .titulo-script {
+      font-family: 'Pinyon Script', cursive;
+      font-size: clamp(2.8rem, 12vw, 3.3rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: #1f1c19;
+      margin-bottom: 10px;
+    }
+
+    .subtitulo {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: #5c544b;
+      margin-bottom: 24px;
+    }
+
+    /* --- IMÁGENES --- */
+    .marco-foto {
+      margin: 0 auto 24px;
+      background-color: #ffffff;
+      border: 1px solid #e2dbd0;
+      padding: 8px 8px 12px;
+      box-shadow: 0 4px 14px rgba(38, 35, 32, 0.05);
+    }
+
+    .marco-foto.portada-foto {
+      max-width: 260px;
+    }
+
+    .marco-foto img {
+      width: 100%;
+      height: auto;
+      max-height: 340px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pie-foto {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.7rem;
+      color: #7c7368;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .galeria-carta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 22px 0 26px;
+    }
+
+    .galeria-carta .marco-foto {
+      margin: 0;
+      padding: 5px 5px 8px;
+      box-shadow: none;
+    }
+
+    .galeria-carta .marco-foto img {
+      max-height: 170px;
+    }
+
+    .btn-principal,
+    .btn-secundario {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.84rem;
+      letter-spacing: 1px;
+      min-height: 46px;
+      padding: 12px 24px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-principal {
+      background-color: #262320;
+      color: #fcfaf7;
+      border: 1px solid #262320;
+    }
+
+    .btn-principal:active,
+    .btn-principal:focus-visible {
+      background-color: transparent;
+      color: #262320;
+      outline: 2px solid #262320;
+      outline-offset: 2px;
+    }
+
+    .btn-secundario {
+      background-color: transparent;
+      color: #262320;
+      border: 1px solid #262320;
+      width: 100%;
+    }
+
+    .btn-secundario:active,
+    .btn-secundario:focus-visible {
+      background-color: #262320;
+      color: #fcfaf7;
+      outline: 2px solid #262320;
+      outline-offset: 2px;
+    }
+
+    /* --- CARTA --- */
+    #carta {
+      display: none;
+      animation: aparecer 0.8s ease forwards;
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .encabezado-carta {
+      text-align: center;
+      margin-bottom: 26px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #e5ded3;
+    }
+
+    .encabezado-carta .titulo-script {
+      font-size: clamp(2.4rem, 10.5vw, 2.8rem);
+      margin-bottom: 4px;
+    }
+
+    .poema-bloque {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.8rem;
+      text-align: center;
+      color: #4f4840;
+      background-color: #f4efe8;
+      padding: 18px 14px;
+      margin-bottom: 26px;
+      border-left: 2px solid #b8aea0;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+
+    .poema-autor {
+      display: block;
+      margin-top: 10px;
+      font-style: italic;
+      color: #7c7368;
+      font-size: 0.75rem;
+    }
+
+    .texto-carta p {
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+      text-align: left;
+      color: #2b2723;
+      overflow-wrap: anywhere;
+    }
+
+    .firma {
+      margin-top: 30px;
+      padding-top: 14px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.82rem;
+      color: #3d3731;
+      text-align: left;
+    }
+
+    .firma span {
+      display: block;
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    /* --- SEPARADOR Y BONUS DE CANCIÓN --- */
+    .separador-bonus {
+      margin: 34px 0 22px;
+      padding-top: 22px;
+      border-top: 1px dashed #d5cdc0;
+      text-align: center;
+    }
+
+    .nota-bonus {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      color: #5c544b;
+      margin-bottom: 14px;
+    }
+
+    #seccion-cancion {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 14px;
+      background-color: #f4efe8;
+      border: 1px solid #e2dbd0;
+      animation: aparecer 0.6s ease forwards;
+    }
+
+    .cancion-etiqueta {
+      display: block;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #7c7368;
+    }
+
+    .cancion-titulo {
+      font-family: 'EB Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: #1f1c19;
+      margin-top: 2px;
+    }
+
+    .cancion-artista {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.78rem;
+      color: #5c544b;
+      margin-bottom: 12px;
+    }
+
+    #audio-cancion {
+      width: 100%;
+      height: 42px;
+      margin-bottom: 14px;
+      accent-color: #262320;
+    }
+
+    .letras-sync {
+      max-height: 175px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 8px 6px;
+      scroll-behavior: smooth;
+      text-align: center;
+      border-top: 1px solid #e5ded3;
+    }
+
+    .letras-sync .linea {
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      color: #8c8276;
+      margin: 10px 0;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .letras-sync .linea.activa {
+      color: #1f1c19;
+      font-weight: 500;
+      transform: scale(1.03);
+    }
+
+    .acciones-finales {
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .btn-link-suave {
+      background: none;
+      border: none;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.76rem;
+      color: #7c7368;
+      text-decoration: underline;
+      cursor: pointer;
+      min-height: 40px;
+      padding: 8px 12px;
+      touch-action: manipulation;
+    }
+
+    .pie {
+      margin-top: 26px;
+      text-align: center;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.68rem;
+      color: #968c80;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contenedor">
+    <!-- ==================== PORTADA ==================== -->
+    <div id="portada">
+      <p class="etiqueta"> · Una carta para mi luna · </p>
+      <h1 class="titulo-script">Para Luz</h1>
+      <p class="subtitulo">Mi Nico Robin</p>
+
+      <figure class="marco-foto portada-foto">
+        <img src="Portadita.gif" alt="Foto para Luz" loading="eager">
+        <figcaption class="pie-foto">Que nunca pierdas las ganas de vivir.</figcaption>
+      </figure>
+
+      <button type="button" class="btn-principal" onclick="abrirCarta()">Abrir carta</button>
+    </div>
+
+    <!-- ==================== CARTA ==================== -->
+    <div id="carta">
+      <div class="encabezado-carta">
+        <h2 class="titulo-script">Para Luz</h2>
+        <p class="subtitulo">gracias por existir en mi vida</p>
+      </div>
+
+      <div class="poema-bloque">
+        "No te amo como si fueras rosa de sal, topacio
+o flecha de claveles que propagan el fuego:
+te amo como se aman ciertas cosas oscuras,
+secretamente, entre la sombra y el alma.
+
+Te amo como la planta que no florece y lleva
+dentro de sí, escondida, la luz de aquellas
+flores,
+y gracias a tu amor vive oscuro en mi cuerpo
+el apretado aroma que ascendió de la tierra.
+
+Te amo sin saber cómo, ni cuándo, ni de
+dónde,
+te amo directamente sin problemas ni orgullo:
+así te amo porque no sé amar de otra manera,
+
+sino así de este modo en que no soy ni eres,
+tan cerca que tu mano sobre mi pecho es mía,
+tan cerca que se cierran tus ojos con mi sueño."
+        <span class="poema-autor">— Soneto XVII · PABLO NERUDA</span>
+      </div>
+
+      <div class="texto-carta">
+        <p>Querida Luz,</p>
+        <p>En ¡Mes Musas! escribí pensando en las dos, con el corazón en la mano y el miedo de no alcanzar con
+palabras lo mucho que significan para mí. Pero cuando terminé ese texto sentí que todavía había algo más que se quedaba latiendo aparte, algo que merecía su propio marco y que solo podía decirte a ti.
+
+Ya antes, en tu cumpleaños, te hablé de lo que representas en mi vida: la luna que se queda brillando en la calma, los lirios blancos que no necesitan ruido para destacar, esa serenidad que me recuerda tanto a Nico Robin cuando por fin entiende que ya no está sola. Hoy, con el paso del tiempo y después de cerrar otro año a tu lado, me doy cuenta de que todo eso sigue intacto, solo que ahora pesa más bonito y se siente todavía más real.
+
+En estos últimos meses sentí una conexión todavía más cercana contigo; de verdad que nunca había conocido a alguien que me entendiera tan bien. A veces no comprendo cómo hay gente que no alcanza a ver el diamante que eres, porque eres enorme y se nota a leguas. Muchas veces llego a pensar en abrazarte de verdad, con ese sentimiento tan intenso que casi parece querer fusionarme contigo para que nada nos separe.
+
+Y de verdad, nunca pienses que yo jamás te amaría como te amo ahora. Tú eres mi refugio y mi persona especial; me dormiría en tu regazo si pudiera. Ojalá nunca sientas que tienes que cargar con todo sola; si el mundo pesa, aquí sigo. Gracias por estar y por hacerme sentir tan acompañado.</p>
+
+        <div class="galeria-carta">
+          <figure class="marco-foto">
+            <img src="cuerpo.jpg" alt="Eres la Robin de mi Chooper" loading="lazy">
+            <figcaption class="pie-foto">Eres la Robin de mi Choper</figcaption>
+          </figure>
+          <figure class="marco-foto">
+            <img src="cuerpo2.jpg" alt="Recuerdo 2" loading="lazy">
+            <figcaption class="pie-foto">Y la Robin de mi Luffy</figcaption>
+          </figure>
+        </div>
+
+        <p>Gracias por seguir siendo esa luz limpia que acompaña sin pedir nada a cambio.</p>
+      </div>
+
+      <div class="firma">
+        Att:
+        <span>Tú mas grande admirador</span>
+      </div>
+
+      <!-- ==================== BONUS DESPUÉS DE LA FIRMA ==================== -->
+      <div class="separador-bonus">
+        <p class="nota-bonus">Al terminar de leer, te dejé algo más abajo.</p>
+        <button type="button" class="btn-secundario" id="btn-cancion" onclick="mostrarCancion()">
+          Ver canción dedicada
+        </button>
+
+        <section id="seccion-cancion" aria-label="Canción dedicada">
+          <span class="cancion-etiqueta">Canción que me hace pensar en ti</span>
+          <h3 class="cancion-titulo">Duerme</h3>
+          <p class="cancion-artista">Javier Solís</p>
+
+          <audio id="audio-cancion" controls playsinline preload="metadata" src="Duerme (Album Version).mp4"></audio>
+
+          <div class="letras-sync" id="letras-sync">
+  <p class="linea" data-time="0">🎶</p>
+  <p class="linea" data-time="22">Sueña, sueña mientras yo te arrullaré</p>
+  <p class="linea" data-time="32">Con el hechizo de esta canción</p>
+  <p class="linea" data-time="38">Que para ti forjé</p>
+  <p class="linea" data-time="43">🎶</p>
+  <p class="linea" data-time="45">Duerme, duerme tranquila mi dulce bien</p>
+  <p class="linea" data-time="55">Que contemplándote con pasión</p>
+  <p class="linea" data-time="61">La noche pasaré</p>
+  <p class="linea" data-time="65">🎶</p>
+  <p class="linea" data-time="69">Yo bien quisiera que nada apartarnos pudiera jamás</p>
+  <p class="linea" data-time="81">Porque mi amor y mi vida, y mi todo eres tú</p>
+  <p class="linea" data-time="88">Mujercita ideal</p>
+  <p class="linea" data-time="92">Duerme, duerme mientras yo te arrullaré</p>
+  <p class="linea" data-time="102">Con el hechizo de esta oración</p>
+  <p class="linea" data-time="108">Que para ti canté</p>
+  <p class="linea" data-time="113">🎶</p>
+  <p class="linea" data-time="120">Yo bien quisiera que nada apartarnos pudiera jamás</p>
+  <p class="linea" data-time="132">Porque mi amor y mi vida, y mi todo eres tú</p>
+  <p class="linea" data-time="141">Mujercita ideal</p>
+  <p class="linea" data-time="149">Duerme, duerme mientras yo te arrullaré</p>
+  <p class="linea" data-time="159">Con el hechizo de esta oración</p>
+  <p class="linea" data-time="165">Que para ti canté</p>
+  <p class="linea" data-time="180">🎶</p>
+</div>
+
+          <div class="acciones-finales">
+            <button type="button" class="btn-link-suave" onclick="volverArriba()">Volver al inicio de la carta</button>
+          </div>
+        </section>
+      </div>
+
+      <p class="pie">✦</p>
+    </div>
+  </div>
+
+  <script>
+    function abrirCarta() {
+      document.getElementById('portada').style.display = 'none';
+      document.getElementById('carta').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function mostrarCancion() {
+      const seccion = document.getElementById('seccion-cancion');
+      const boton = document.getElementById('btn-cancion');
+      seccion.style.display = 'block';
+      boton.style.display = 'none';
+      seccion.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function volverArriba() {
+      document.getElementById('carta').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    const audio = document.getElementById('audio-cancion');
+    const cajaLetras = document.getElementById('letras-sync');
+    const lineas = Array.from(document.querySelectorAll('#letras-sync .linea'));
+
+    function sincronizarLetra() {
+      const t = audio.currentTime;
+      let idxActiva = -1;
+
+      for (let i = 0; i < lineas.length; i++) {
+        const inicio = Number(lineas[i].dataset.time);
+        if (!Number.isNaN(inicio) && t >= inicio) idxActiva = i;
+      }
+
+      lineas.forEach((el, i) => {
+        const activa = i === idxActiva;
+        el.classList.toggle('activa', activa);
+
+        if (activa) {
+          const destino =
+            el.offsetTop - cajaLetras.clientHeight / 2 + el.clientHeight / 2;
+          cajaLetras.scrollTo({ top: Math.max(0, destino), behavior: 'smooth' });
+        }
+      });
+    }
+
+    if (audio && cajaLetras && lineas.length) {
+      audio.addEventListener('timeupdate', sincronizarLetra);
+      audio.addEventListener('seeked', sincronizarLetra);
+    }
+  </script>
+
+</body>
+</html>
